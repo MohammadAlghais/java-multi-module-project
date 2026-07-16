@@ -4,11 +4,62 @@
  */
 package com.mycompany.fleetandaircraftmanagement;
 
+import java.util.ArrayList;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
 /**
  *
  * @author Hamod
  */
 public class FrmAirCraftTable extends javax.swing.JFrame {
+    
+    private void showAircraft(ArrayList<Aircraft> aircraftList) {
+
+    String[] columns = {
+        "Aircraft ID",
+        "Model",
+        "Manufacturer",
+        "Capacity",
+        "Status",
+        "Flying Hours"
+    };
+
+    Object[][] data =
+            new Object[aircraftList.size()][6];
+
+    for (int i = 0; i < aircraftList.size(); i++) {
+
+        data[i][0] =
+                aircraftList.get(i).getAircraftId();
+
+        data[i][1] =
+                aircraftList.get(i).getAircraftModel();
+
+        data[i][2] =
+                aircraftList.get(i).getManufacturer();
+
+        data[i][3] =
+                aircraftList.get(i).getCapacity();
+
+        data[i][4] =
+                aircraftList.get(i).getStatus();
+
+        data[i][5] =
+                aircraftList.get(i).getTotalFlyingHours();
+    }
+
+    DefaultTableModel model = new DefaultTableModel(data, columns) {
+
+        @Override
+        public boolean isCellEditable(int row, int column) {
+
+            return column != 0;
+        }
+    };
+
+    tblAircraft.setModel(model);
+}
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmAirCraftTable.class.getName());
 
@@ -17,7 +68,19 @@ public class FrmAirCraftTable extends javax.swing.JFrame {
      */
     public FrmAirCraftTable() {
         initComponents();
+        cmbSearchBy.removeAllItems();
+        cmbSearchBy.addItem("All");
+        cmbSearchBy.addItem("ID");
+        cmbSearchBy.addItem("Model");
+        cmbSearchBy.addItem("Manufacturer");
+        cmbSearchBy.addItem("Status");
+
+    AircraftHelper.aircraftList = FileManager.readAircraftFile();
+
+    showAircraft(AircraftHelper.getAllAircraft());
+    
     }
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -28,21 +91,264 @@ public class FrmAirCraftTable extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        cmbSearchBy = new javax.swing.JComboBox<>();
+        jLabel3 = new javax.swing.JLabel();
+        txtKeyword = new javax.swing.JTextField();
+        btnSearch = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        tblAircraft = new javax.swing.JTable();
+        btnUpdate = new javax.swing.JButton();
+        btnDelete = new javax.swing.JButton();
+        btnBack = new javax.swing.JButton();
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+
+        jLabel1.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setText("    Aircraft Management Table ");
+
+        jLabel2.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel2.setText("Search by :");
+
+        cmbSearchBy.addActionListener(this::cmbSearchByActionPerformed);
+
+        jLabel3.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        jLabel3.setText("Keyword :");
+
+        btnSearch.setText("Search ");
+        btnSearch.addActionListener(this::btnSearchActionPerformed);
+
+        jScrollPane1.setViewportView(tblAircraft);
+
+        btnUpdate.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnUpdate.setText("Update ");
+        btnUpdate.addActionListener(this::btnUpdateActionPerformed);
+
+        btnDelete.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnDelete.setText("Delete ");
+        btnDelete.addActionListener(this::btnDeleteActionPerformed);
+
+        btnBack.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
+        btnBack.setText("Back ");
+        btnBack.addActionListener(this::btnBackActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+            .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addComponent(jScrollPane1)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 78, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(cmbSearchBy, javax.swing.GroupLayout.PREFERRED_SIZE, 110, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 79, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(txtKeyword)
+                .addGap(18, 18, 18)
+                .addComponent(btnSearch, javax.swing.GroupLayout.PREFERRED_SIZE, 100, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
+                .addContainerGap(118, Short.MAX_VALUE)
+                .addComponent(btnUpdate)
+                .addGap(97, 97, 97)
+                .addComponent(btnDelete)
+                .addGap(96, 96, 96)
+                .addComponent(btnBack)
+                .addGap(107, 107, 107))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+            .addGroup(layout.createSequentialGroup()
+                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(cmbSearchBy, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel3)
+                    .addComponent(txtKeyword, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnSearch))
+                .addGap(39, 39, 39)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 371, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnDelete)
+                    .addComponent(btnUpdate)
+                    .addComponent(btnBack))
+                .addContainerGap(71, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void cmbSearchByActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbSearchByActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbSearchByActionPerformed
+
+    private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
+        // TODO add your handling code here:
+        int row = tblAircraft.getSelectedRow();
+
+        if (row == -1) {
+            JOptionPane.showMessageDialog(this, "Please select an aircraft.");
+            return;
+        }
+
+        if (tblAircraft.isEditing()) {
+            tblAircraft.getCellEditor().stopCellEditing();
+        }
+
+        try {
+            String aircraftId = tblAircraft.getValueAt(row, 0).toString();
+            String aircraftModel = tblAircraft.getValueAt(row, 1).toString().trim();
+            String manufacturer = tblAircraft.getValueAt(row, 2).toString().trim();
+            int capacity = Integer.parseInt(tblAircraft.getValueAt(row, 3).toString());
+            AircraftStatus status = AircraftStatus.valueOf(tblAircraft.getValueAt(row, 4).toString());
+            double flyingHours = Double.parseDouble(tblAircraft.getValueAt(row, 5).toString());
+
+            if (aircraftModel.isEmpty() || manufacturer.isEmpty()) {
+                JOptionPane.showMessageDialog(this, "Model and Manufacturer cannot be empty.");
+                return;
+            }
+
+            if (capacity <= 0) {
+                JOptionPane.showMessageDialog(this, "Capacity must be greater than zero.");
+                return;
+            }
+
+            if (flyingHours < 0) {
+                JOptionPane.showMessageDialog(this, "Flying Hours cannot be negative.");
+                return;
+            }
+
+            boolean updated = AircraftHelper.updateAircraft(
+                    aircraftId,
+                    aircraftModel,
+                    manufacturer,
+                    capacity,
+                    status,
+                    flyingHours
+            );
+
+            if (updated) {
+                FileManager.writeAircraftFile(AircraftHelper.getAllAircraft());
+                showAircraft(AircraftHelper.getAllAircraft());
+                JOptionPane.showMessageDialog(this, "Aircraft updated successfully.");
+            } else {
+                JOptionPane.showMessageDialog(this, "Aircraft not found.");
+            }
+
+        } catch (NumberFormatException e) {
+            JOptionPane.showMessageDialog(this, "Capacity and Flying Hours must be numbers.");
+        } catch (IllegalArgumentException e) {
+            JOptionPane.showMessageDialog(this, "Status must be FUNCTIONAL, NON_FUNCTIONAL, or IN_MAINTENANCE.");
+}
+    }//GEN-LAST:event_btnUpdateActionPerformed
+
+    private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
+        // TODO add your handling code here:
+        FrmMain frm = new FrmMain();
+
+        frm.setVisible(true);
+
+        this.dispose();
+    }//GEN-LAST:event_btnBackActionPerformed
+
+    private void btnSearchActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSearchActionPerformed
+        // TODO add your handling code here:
+        String searchBy = cmbSearchBy.getSelectedItem().toString();
+
+    String keyword =txtKeyword.getText().trim();
+
+    if (searchBy.equals("All")) {
+
+        showAircraft(AircraftHelper.getAllAircraft());
+
+        txtKeyword.setText("");
+
+        return;
+    }
+
+    if (keyword.isEmpty()) {
+
+        JOptionPane.showMessageDialog(this,"Please enter a search value.");
+
+        return;
+    }
+
+    if (searchBy.equals("ID")) {
+
+        ArrayList<Aircraft> result = new ArrayList<>();
+
+        Aircraft aircraft = AircraftHelper.searchAircraftById(keyword);
+
+        if (aircraft != null) {
+            result.add(aircraft);
+        }
+
+        showAircraft(result);
+
+    } else if (searchBy.equals("Model")) {
+
+        showAircraft(AircraftHelper.searchAircraftByModel(keyword));
+
+    } else if (searchBy.equals("Manufacturer")) {
+
+        showAircraft(AircraftHelper.searchAircraftByManufacturer(keyword));
+
+    } else if (searchBy.equals("Status")) {
+
+        try {
+
+            String statusText =keyword.toUpperCase().replace("-", "_").replace(" ", "_");
+
+            AircraftStatus status =AircraftStatus.valueOf(statusText);
+
+            showAircraft(AircraftHelper.searchAircraftByStatus(status));
+
+        } catch (IllegalArgumentException e) {
+
+            JOptionPane.showMessageDialog(this,"Enter FUNCTIONAL, NON_FUNCTIONAL,or IN_MAINTENANCE.");
+        }
+    }
+    }//GEN-LAST:event_btnSearchActionPerformed
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+        // TODO add your handling code here:
+            int row = tblAircraft.getSelectedRow();
+
+       if (row == -1) {
+
+           JOptionPane.showMessageDialog(this,"Please select an aircraft.");
+
+           return;
+       }
+
+       String aircraftId =tblAircraft.getValueAt(row, 0).toString();
+
+       int choice =JOptionPane.showConfirmDialog(this,"Delete this aircraft?","Delete",JOptionPane.YES_NO_OPTION);
+
+       if (choice == JOptionPane.YES_OPTION) {
+
+           if (AircraftHelper.deleteAircraft(aircraftId)) {
+
+               FileManager.writeAircraftFile(AircraftHelper.getAllAircraft());
+
+               showAircraft(AircraftHelper.getAllAircraft());
+
+               JOptionPane.showMessageDialog(this,"Aircraft deleted successfully.");
+
+           } else {
+
+               JOptionPane.showMessageDialog(this,"Aircraft not found.");
+
+           }
+
+       }
+    }//GEN-LAST:event_btnDeleteActionPerformed
 
     /**
      * @param args the command line arguments
@@ -70,5 +376,16 @@ public class FrmAirCraftTable extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnBack;
+    private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnSearch;
+    private javax.swing.JButton btnUpdate;
+    private javax.swing.JComboBox<String> cmbSearchBy;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable tblAircraft;
+    private javax.swing.JTextField txtKeyword;
     // End of variables declaration//GEN-END:variables
 }
