@@ -86,10 +86,6 @@ public class FrmAddAircraft extends javax.swing.JFrame {
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                .addContainerGap(185, Short.MAX_VALUE)
-                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 307, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(220, 220, 220))
             .addGroup(layout.createSequentialGroup()
                 .addGap(34, 34, 34)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
@@ -113,14 +109,17 @@ public class FrmAddAircraft extends javax.swing.JFrame {
                         .addComponent(Clear, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addGap(59, 59, 59)
                         .addComponent(btnBack, javax.swing.GroupLayout.PREFERRED_SIZE, 102, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(130, Short.MAX_VALUE))
+            .addGroup(layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(42, 42, 42)
+                .addGap(26, 26, 26)
                 .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 58, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(17, 17, 17)
+                .addGap(33, 33, 33)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel6, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(txtAircraftId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
@@ -171,26 +170,44 @@ public class FrmAddAircraft extends javax.swing.JFrame {
         // TODO add your handling code here:
         try {
 
-        if (txtAircraftId.getText().isEmpty()|| txtAircraftModel.getText().isEmpty()|| txtManufacturer.getText().isEmpty()|| txtCapacity.getText().isEmpty()|| txtFlyingHours.getText().isEmpty()){
+        if (txtAircraftId.getText().trim().isEmpty()
+                || txtAircraftModel.getText().trim().isEmpty()
+                || txtManufacturer.getText().trim().isEmpty()
+                || txtCapacity.getText().trim().isEmpty()
+                || txtFlyingHours.getText().trim().isEmpty()) {
 
-            JOptionPane.showMessageDialog(this,"Please fill in all fields.");
-
+            JOptionPane.showMessageDialog(this, "Please fill in all fields.");
             return;
         }
 
-        String aircraftId = txtAircraftId.getText();
-        String aircraftModel = txtAircraftModel.getText();
-        String manufacturer = txtManufacturer.getText();
-        int capacity =Integer.parseInt(txtCapacity.getText());
-        AircraftStatus status = (AircraftStatus) cmbStatus.getSelectedItem();
-        double flyingHours = Double.parseDouble(txtFlyingHours.getText());
-        Aircraft aircraft =new Aircraft(aircraftId,aircraftModel, manufacturer, capacity,status,flyingHours);
+        String aircraftId = txtAircraftId.getText().trim();
+        String aircraftModel = txtAircraftModel.getText().trim();
+        String manufacturer = txtManufacturer.getText().trim();
 
-        if (AircraftHelper.addAircraft(aircraft)) {
+        int capacity = Integer.parseInt(txtCapacity.getText().trim());
+        double flyingHours = Double.parseDouble(txtFlyingHours.getText().trim());
+
+        AircraftStatus status = AircraftStatus.valueOf(cmbStatus.getSelectedItem().toString());
+
+        if (capacity <= 0) {
+            JOptionPane.showMessageDialog(this, "Capacity must be greater than zero.");
+            return;
+        }
+
+        if (flyingHours < 0) {
+            JOptionPane.showMessageDialog(this, "Flying Hours cannot be negative.");
+            return;
+        }
+
+        Aircraft aircraft = new Aircraft(aircraftId, aircraftModel, manufacturer, capacity, status, flyingHours);
+
+        boolean added = AircraftHelper.addAircraft(aircraft);
+
+        if (added) {
 
             FileManager.writeAircraftFile(AircraftHelper.getAllAircraft());
 
-            JOptionPane.showMessageDialog(this,"Aircraft added successfully.");
+            JOptionPane.showMessageDialog(this, "Aircraft added successfully.");
 
             txtAircraftId.setText("");
             txtAircraftModel.setText("");
@@ -201,15 +218,19 @@ public class FrmAddAircraft extends javax.swing.JFrame {
 
         } else {
 
-            JOptionPane.showMessageDialog(this,"Aircraft ID already exists.");
+            JOptionPane.showMessageDialog(this, "Aircraft ID already exists.");
 
         }
 
-    } catch (NumberFormatException e) {
+        } catch (NumberFormatException e) {
 
-        JOptionPane.showMessageDialog(this,"Capacity and Flying Hours must be numbers.");
+            JOptionPane.showMessageDialog(this, "Capacity and Flying Hours must be numbers.");
 
-    }
+        } catch (IllegalArgumentException e) {
+
+            JOptionPane.showMessageDialog(this, "Invalid aircraft status.");
+
+        }
     }//GEN-LAST:event_btnSaveActionPerformed
 
     private void ClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_ClearActionPerformed

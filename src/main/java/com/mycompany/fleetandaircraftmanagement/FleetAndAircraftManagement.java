@@ -11,6 +11,8 @@ package com.mycompany.fleetandaircraftmanagement;
 public class FleetAndAircraftManagement {
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+         java.awt.EventQueue.invokeLater(() -> {
+        new FrmMain().setVisible(true);
+    });
     }
 }

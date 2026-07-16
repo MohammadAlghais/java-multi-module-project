@@ -48,6 +48,7 @@ public class FrmMain extends javax.swing.JFrame {
         btnMaintenance.addActionListener(this::btnMaintenanceActionPerformed);
 
         btnReport.setText("Report ");
+        btnReport.addActionListener(this::btnReportActionPerformed);
 
         btnExit.setText("Exit ");
         btnExit.addActionListener(this::btnExitActionPerformed);
@@ -68,11 +69,10 @@ public class FrmMain extends javax.swing.JFrame {
                         .addGap(225, 225, 225)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                             .addComponent(btnExit, javax.swing.GroupLayout.DEFAULT_SIZE, 176, Short.MAX_VALUE)
-                            .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(btnAddAircraft, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(btnAircraftTable, javax.swing.GroupLayout.DEFAULT_SIZE, 176, Short.MAX_VALUE)
-                                .addComponent(btnMaintenance, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                                .addComponent(btnReport, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))))
+                            .addComponent(btnAddAircraft, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnAircraftTable, javax.swing.GroupLayout.DEFAULT_SIZE, 176, Short.MAX_VALUE)
+                            .addComponent(btnMaintenance, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(btnReport, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))))
                 .addContainerGap(150, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -98,10 +98,21 @@ public class FrmMain extends javax.swing.JFrame {
 
     private void btnAircraftTableActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAircraftTableActionPerformed
         // TODO add your handling code here:
+        FrmAirCraftTable frm = new FrmAirCraftTable();
+
+        frm.setVisible(true);
+
+        this.dispose();
     }//GEN-LAST:event_btnAircraftTableActionPerformed
 
     private void btnMaintenanceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMaintenanceActionPerformed
         // TODO add your handling code here:
+        FrmMaintenanceTable frm = new FrmMaintenanceTable();
+
+        frm.setVisible(true);
+
+        this.dispose();
+
     }//GEN-LAST:event_btnMaintenanceActionPerformed
 
     private void btnExitActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnExitActionPerformed
@@ -116,6 +127,15 @@ public class FrmMain extends javax.swing.JFrame {
         this.dispose();
 
     }//GEN-LAST:event_btnAddAircraftActionPerformed
+
+    private void btnReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReportActionPerformed
+        // TODO add your handling code here:
+        FrmReport frm = new FrmReport();
+
+        frm.setVisible(true);
+
+        this.dispose();
+    }//GEN-LAST:event_btnReportActionPerformed
 
     /**
      * @param args the command line arguments

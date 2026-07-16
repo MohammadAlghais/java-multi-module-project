@@ -33,12 +33,10 @@
                       <EmptySpace min="-2" pref="225" max="-2" attributes="0"/>
                       <Group type="103" groupAlignment="0" max="-2" attributes="0">
                           <Component id="btnExit" pref="176" max="32767" attributes="0"/>
-                          <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                              <Component id="btnAddAircraft" max="32767" attributes="0"/>
-                              <Component id="btnAircraftTable" alignment="0" pref="176" max="32767" attributes="0"/>
-                              <Component id="btnMaintenance" alignment="0" max="32767" attributes="0"/>
-                              <Component id="btnReport" max="32767" attributes="0"/>
-                          </Group>
+                          <Component id="btnAddAircraft" max="32767" attributes="0"/>
+                          <Component id="btnAircraftTable" alignment="0" pref="176" max="32767" attributes="0"/>
+                          <Component id="btnMaintenance" alignment="0" max="32767" attributes="0"/>
+                          <Component id="btnReport" max="32767" attributes="0"/>
                       </Group>
                   </Group>
               </Group>
@@ -96,6 +94,9 @@
       <Properties>
         <Property name="text" type="java.lang.String" value="Report "/>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="btnReportActionPerformed"/>
+      </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btnExit">
       <Properties>
