@@ -15,24 +15,18 @@ import javax.swing.table.DefaultTableModel;
 public class FrmMaintenanceTable extends javax.swing.JFrame {
     
     private void clearFields() {
+        
         txtMaintenanceId.setText("");
         txtAircraftId.setText("");
         txtMaintenanceDate.setText("");
         txtDescription.setText("");
         tblMaintenance.clearSelection();
-        
         txtMaintenanceId.setEditable(true);
 }
     
     private void showMaintenance(ArrayList<Maintenance> maintenanceList) {
 
-    String[] columns = {
-        "Maintenance ID",
-        "Aircraft ID",
-        "Maintenance Date",
-        "Description",
-        "Aircraft Status"
-    };
+    String[] columns = {"Maintenance ID","Aircraft ID","Maintenance Date","Description","Aircraft Status"};
 
     Object[][] data = new Object[maintenanceList.size()][5];
 
@@ -71,6 +65,7 @@ public class FrmMaintenanceTable extends javax.swing.JFrame {
      * Creates new form FrmMaintenance
      */
     public FrmMaintenanceTable() {
+        
         initComponents();
 
         cmbSearchBy.removeAllItems();
@@ -81,9 +76,11 @@ public class FrmMaintenanceTable extends javax.swing.JFrame {
         cmbSearchBy.addItem("Aircraft Status");
 
         AircraftHelper.aircraftList = FileManager.readAircraftFile();
+        
         MaintenanceHelper.maintenanceList = FileManager.readMaintenanceFile();
 
         showMaintenance(MaintenanceHelper.getAllMaintenance());
+        
     }
 
     /**
@@ -342,16 +339,11 @@ public class FrmMaintenanceTable extends javax.swing.JFrame {
 
                 AircraftStatus status = AircraftStatus.valueOf(statusText);
 
-                showMaintenance(
-                        MaintenanceHelper.searchMaintenanceByAircraftStatus(status)
-                );
+                showMaintenance(MaintenanceHelper.searchMaintenanceByAircraftStatus(status));
 
             } catch (IllegalArgumentException e) {
 
-                JOptionPane.showMessageDialog(
-                        this,
-                        "Enter FUNCTIONAL, NON_FUNCTIONAL, or IN_MAINTENANCE."
-                );
+                JOptionPane.showMessageDialog(this,"Enter FUNCTIONAL, NON_FUNCTIONAL, or IN_MAINTENANCE.");
             }
         }
         
@@ -416,6 +408,7 @@ public class FrmMaintenanceTable extends javax.swing.JFrame {
 
         if (!originalMaintenanceId.equalsIgnoreCase(enteredMaintenanceId)) {
             JOptionPane.showMessageDialog(this, "Maintenance ID cannot be changed.");
+            
             return;
         }
 
@@ -454,11 +447,7 @@ public class FrmMaintenanceTable extends javax.swing.JFrame {
 
         String maintenanceId = tblMaintenance.getValueAt(row, 0).toString();
 
-        int choice = JOptionPane.showConfirmDialog(
-                this,
-                "Are you sure you want to delete this maintenance record?",
-                "Delete Maintenance",
-                JOptionPane.YES_NO_OPTION
+        int choice = JOptionPane.showConfirmDialog(this,"Are you sure you want to delete this maintenance record?","Delete Maintenance",JOptionPane.YES_NO_OPTION
         );
 
         if (choice == JOptionPane.YES_OPTION) {

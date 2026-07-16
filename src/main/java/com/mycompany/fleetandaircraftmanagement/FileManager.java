@@ -13,6 +13,7 @@ import java.util.ArrayList;
  * @author Hamod
  */
 public class FileManager {
+    
     public static void writeAircraftFile(ArrayList<Aircraft> aircraftList){
 
         try {

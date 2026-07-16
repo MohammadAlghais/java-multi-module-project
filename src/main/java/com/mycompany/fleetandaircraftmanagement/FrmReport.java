@@ -15,13 +15,9 @@ public class FrmReport extends javax.swing.JFrame {
     private void loadReport() {
 
     txtTotalAircraft.setText(String.valueOf(AircraftHelper.getTotalAircraft()));
-
     txtFunctionalAircraft.setText(String.valueOf(AircraftHelper.getAircraftCountByStatus(AircraftStatus.FUNCTIONAL)));
-
     txtNonFunctionalAircraft.setText(String.valueOf(AircraftHelper.getAircraftCountByStatus(AircraftStatus.NON_FUNCTIONAL)));
-
     txtInMaintenanceAircraft.setText(String.valueOf(AircraftHelper.getAircraftCountByStatus(AircraftStatus.IN_MAINTENANCE)));
-
     txtTotalMaintenance.setText(String.valueOf(MaintenanceHelper.getTotalMaintenance()));
 
 }
@@ -32,7 +28,9 @@ public class FrmReport extends javax.swing.JFrame {
      * Creates new form FrmReport
      */
     public FrmReport() {
+        
         initComponents();
+        
         txtTotalAircraft.setEditable(false);
         txtFunctionalAircraft.setEditable(false);
         txtNonFunctionalAircraft.setEditable(false);
@@ -172,14 +170,14 @@ public class FrmReport extends javax.swing.JFrame {
 
     private void btnRefreshActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRefreshActionPerformed
         // TODO add your handling code here:
-        AircraftHelper.aircraftList =
-                FileManager.readAircraftFile();
+        AircraftHelper.aircraftList = FileManager.readAircraftFile();
 
-        MaintenanceHelper.maintenanceList =FileManager.readMaintenanceFile();
+        MaintenanceHelper.maintenanceList = FileManager.readMaintenanceFile();
 
         loadReport();
 
         JOptionPane.showMessageDialog(this,"Report refreshed successfully.");
+        
     }//GEN-LAST:event_btnRefreshActionPerformed
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed

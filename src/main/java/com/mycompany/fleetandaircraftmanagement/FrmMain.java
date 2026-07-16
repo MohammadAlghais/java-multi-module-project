@@ -108,9 +108,7 @@ public class FrmMain extends javax.swing.JFrame {
     private void btnMaintenanceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMaintenanceActionPerformed
         // TODO add your handling code here:
         FrmMaintenanceTable frm = new FrmMaintenanceTable();
-
         frm.setVisible(true);
-
         this.dispose();
 
     }//GEN-LAST:event_btnMaintenanceActionPerformed

@@ -16,40 +16,26 @@ public class FrmAirCraftTable extends javax.swing.JFrame {
     
     private void showAircraft(ArrayList<Aircraft> aircraftList) {
 
-    String[] columns = {
-        "Aircraft ID",
-        "Model",
-        "Manufacturer",
-        "Capacity",
-        "Status",
-        "Flying Hours"
-    };
+    String[] columns = {"Aircraft ID","Model","Manufacturer","Capacity","Status","Flying Hours"};
 
-    Object[][] data =
-            new Object[aircraftList.size()][6];
+    Object[][] data =new Object[aircraftList.size()][6];
 
     for (int i = 0; i < aircraftList.size(); i++) {
 
-        data[i][0] =
-                aircraftList.get(i).getAircraftId();
+        data[i][0] = aircraftList.get(i).getAircraftId();
 
-        data[i][1] =
-                aircraftList.get(i).getAircraftModel();
+        data[i][1] = aircraftList.get(i).getAircraftModel();
 
-        data[i][2] =
-                aircraftList.get(i).getManufacturer();
+        data[i][2] = aircraftList.get(i).getManufacturer();
 
-        data[i][3] =
-                aircraftList.get(i).getCapacity();
+        data[i][3] = aircraftList.get(i).getCapacity();
 
-        data[i][4] =
-                aircraftList.get(i).getStatus();
+        data[i][4] = aircraftList.get(i).getStatus();
 
-        data[i][5] =
-                aircraftList.get(i).getTotalFlyingHours();
+        data[i][5] =aircraftList.get(i).getTotalFlyingHours();
     }
 
-    DefaultTableModel model = new DefaultTableModel(data, columns) {
+    DefaultTableModel model= new DefaultTableModel(data, columns) {
 
         @Override
         public boolean isCellEditable(int row, int column) {
@@ -67,7 +53,9 @@ public class FrmAirCraftTable extends javax.swing.JFrame {
      * Creates new form FrmAirCraftTable
      */
     public FrmAirCraftTable() {
+        
         initComponents();
+        
         cmbSearchBy.removeAllItems();
         cmbSearchBy.addItem("All");
         cmbSearchBy.addItem("ID");
@@ -233,14 +221,7 @@ public class FrmAirCraftTable extends javax.swing.JFrame {
                 return;
             }
 
-            boolean updated = AircraftHelper.updateAircraft(
-                    aircraftId,
-                    aircraftModel,
-                    manufacturer,
-                    capacity,
-                    status,
-                    flyingHours
-            );
+            boolean updated = AircraftHelper.updateAircraft(aircraftId,aircraftModel,manufacturer,capacity,status,flyingHours);
 
             if (updated) {
                 FileManager.writeAircraftFile(AircraftHelper.getAllAircraft());

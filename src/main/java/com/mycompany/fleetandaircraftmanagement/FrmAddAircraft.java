@@ -170,13 +170,10 @@ public class FrmAddAircraft extends javax.swing.JFrame {
         // TODO add your handling code here:
         try {
 
-        if (txtAircraftId.getText().trim().isEmpty()
-                || txtAircraftModel.getText().trim().isEmpty()
-                || txtManufacturer.getText().trim().isEmpty()
-                || txtCapacity.getText().trim().isEmpty()
-                || txtFlyingHours.getText().trim().isEmpty()) {
+        if (txtAircraftId.getText().trim().isEmpty()|| txtAircraftModel.getText().trim().isEmpty()|| txtManufacturer.getText().trim().isEmpty()|| txtCapacity.getText().trim().isEmpty()|| txtFlyingHours.getText().trim().isEmpty()) {
 
             JOptionPane.showMessageDialog(this, "Please fill in all fields.");
+            
             return;
         }
 

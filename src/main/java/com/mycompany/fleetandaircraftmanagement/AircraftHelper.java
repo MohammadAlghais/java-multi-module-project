@@ -29,8 +29,7 @@ public class AircraftHelper {
 
         for (Aircraft aircraft : aircraftList){
 
-            if (aircraft.getAircraftId()
-                    .equalsIgnoreCase(aircraftId)) {
+            if (aircraft.getAircraftId().equalsIgnoreCase(aircraftId)) {
 
                 return aircraft;
             }
@@ -45,8 +44,7 @@ public class AircraftHelper {
 
         for (Aircraft aircraft : aircraftList) {
 
-            if (aircraft.getAircraftModel()
-                    .equalsIgnoreCase(model)) {
+            if (aircraft.getAircraftModel().equalsIgnoreCase(model)) {
 
                 result.add(aircraft);
             }
