@@ -11,18 +11,25 @@ import java.io.Serializable;
  * @author Hamod
  */
 public class Maintenance implements Serializable {
+    
     private String maintenanceId;
     private String aircraftId;
     private String maintenanceDate;
     private String description;
 
+   
     public Maintenance(String maintenanceId,String aircraftId,String maintenanceDate,String description){
         this.maintenanceId = maintenanceId;
         this.aircraftId = aircraftId;
         this.maintenanceDate = maintenanceDate;
         this.description = description;
+        
     }
 
+    
+    
+    
+    
     public String getMaintenanceId() {
         return maintenanceId;
     }
@@ -61,5 +68,6 @@ public class Maintenance implements Serializable {
         return maintenanceId + " " + aircraftId + " " + maintenanceDate + " " + description;
 
     }
+    
     
 }

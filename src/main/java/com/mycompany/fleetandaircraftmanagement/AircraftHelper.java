@@ -34,7 +34,6 @@ public class AircraftHelper {
                 return aircraft;
             }
         }
-
         return null;
     }
 
@@ -49,7 +48,6 @@ public class AircraftHelper {
                 result.add(aircraft);
             }
         }
-
         return result;
     }
 
@@ -98,6 +96,7 @@ public class AircraftHelper {
         aircraft.setTotalFlyingHours(totalFlyingHours);
 
         return true;
+        
     }
 
     public static boolean updateAircraftStatus(String aircraftId,AircraftStatus status){
@@ -105,6 +104,7 @@ public class AircraftHelper {
         Aircraft aircraft = searchAircraftById(aircraftId);
 
         if (aircraft == null) {
+            
             return false;
         }
 
@@ -126,6 +126,8 @@ public class AircraftHelper {
         return true;
     }
 
+    
+    
     public static ArrayList<Aircraft> getAllAircraft() {
 
         return aircraftList;

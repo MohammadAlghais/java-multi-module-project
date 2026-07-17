@@ -11,6 +11,7 @@ import java.io.Serializable;
  * @author Hamod
  */
 public class Aircraft implements Serializable{
+    
     private String aircraftId;
     private String aircraftModel;
     private String manufacturer;
@@ -19,6 +20,7 @@ public class Aircraft implements Serializable{
     private double totalFlyingHours;
 
     public Aircraft(String aircraftId,String aircraftModel,String manufacturer,int capacity,AircraftStatus status,double totalFlyingHours){
+       
         this.aircraftId = aircraftId;
         this.aircraftModel = aircraftModel;
         this.manufacturer = manufacturer;
@@ -27,6 +29,8 @@ public class Aircraft implements Serializable{
         this.totalFlyingHours = totalFlyingHours;
     }
 
+    
+    
     public String getAircraftId(){
         return aircraftId;
     }

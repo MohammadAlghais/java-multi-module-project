@@ -14,6 +14,7 @@ import java.util.ArrayList;
  */
 public class FileManager {
     
+    
     public static void writeAircraftFile(ArrayList<Aircraft> aircraftList){
 
         try {
@@ -32,12 +33,15 @@ public class FileManager {
         } catch (Exception e){
 
             System.out.println("Error writing aircraft file.");
+            
         }
-
     }
 
+    
+    
     public static ArrayList<Aircraft> readAircraftFile(){
 
+        
         ArrayList<Aircraft> aircraftList =new ArrayList<>();
 
         try {
@@ -56,13 +60,12 @@ public class FileManager {
         } catch (Exception e) {
 
             System.out.println("Error reading aircraft file.");
-
         }
-
         return aircraftList;
-
     }
 
+    
+    
     public static void writeMaintenanceFile(ArrayList<Maintenance> maintenanceList){
 
         try {
@@ -84,6 +87,8 @@ public class FileManager {
         }
     }
 
+    
+    
     public static ArrayList<Maintenance> readMaintenanceFile() {
 
         ArrayList<Maintenance> maintenanceList = new ArrayList<>();
@@ -101,6 +106,7 @@ public class FileManager {
 
             System.out.println( "Maintenance file loaded successfully.");
 
+            
         } catch (Exception e){
 
             System.out.println("Error reading maintenance file.");
@@ -111,5 +117,4 @@ public class FileManager {
 
     }
 
-    
 }

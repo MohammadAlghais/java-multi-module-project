@@ -9,5 +9,7 @@ package com.mycompany.fleetandaircraftmanagement;
  * @author Hamod
  */
 public enum AircraftStatus {
+    
     FUNCTIONAL , NON_FUNCTIONAL , IN_MAINTENANCE
+    
 }
