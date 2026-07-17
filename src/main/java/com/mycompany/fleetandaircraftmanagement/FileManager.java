@@ -17,6 +17,7 @@ public class FileManager {
     
     public static void writeAircraftFile(ArrayList<Aircraft> aircraftList){
 
+        
         try {
 
             FileOutputStream fileOut =new FileOutputStream("aircraft.dat");
@@ -87,6 +88,8 @@ public class FileManager {
         }
     }
 
+    
+    
     
     
     public static ArrayList<Maintenance> readMaintenanceFile() {

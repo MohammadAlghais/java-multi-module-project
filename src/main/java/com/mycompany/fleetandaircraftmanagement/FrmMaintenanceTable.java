@@ -14,7 +14,7 @@ import javax.swing.table.DefaultTableModel;
  */
 public class FrmMaintenanceTable extends javax.swing.JFrame {
     
-    private void clearFields() {
+    private void clearFields(){
         
         txtMaintenanceId.setText("");
         txtAircraftId.setText("");
@@ -30,28 +30,35 @@ public class FrmMaintenanceTable extends javax.swing.JFrame {
 
     Object[][] data = new Object[maintenanceList.size()][5];
 
-    for (int i = 0; i < maintenanceList.size(); i++) {
+    for (int i = 0; i<maintenanceList.size(); i++) {
 
         Maintenance maintenance = maintenanceList.get(i);
 
+        
         data[i][0] = maintenance.getMaintenanceId();
         data[i][1] = maintenance.getAircraftId();
         data[i][2] = maintenance.getMaintenanceDate();
         data[i][3] = maintenance.getDescription();
 
+        
         Aircraft aircraft = AircraftHelper.searchAircraftById(maintenance.getAircraftId());
 
-        if (aircraft != null) {
+        
+        if (aircraft != null)
+        {
             data[i][4] = aircraft.getStatus();
-        } else {
+        }
+        else 
+        {
             data[i][4] = "Aircraft Not Found";
         }
+        
     }
 
-    DefaultTableModel model = new DefaultTableModel(data, columns) {
+    DefaultTableModel model = new DefaultTableModel(data, columns){
 
         @Override
-        public boolean isCellEditable(int row, int column) {
+        public boolean isCellEditable(int row, int column){
             return false;
         }
     };
@@ -298,38 +305,38 @@ public class FrmMaintenanceTable extends javax.swing.JFrame {
         String searchBy = cmbSearchBy.getSelectedItem().toString();
         String keyword = txtKeyword.getText().trim();
 
-        if (searchBy.equals("All")) {
+        if(searchBy.equals("All")){
             showMaintenance(MaintenanceHelper.getAllMaintenance());
             txtKeyword.setText("");
             return;
         }
 
-        if (keyword.isEmpty()) {
+        if(keyword.isEmpty()){
             JOptionPane.showMessageDialog(this, "Please enter a search value.");
             return;
         }
 
-        if (searchBy.equals("Maintenance ID")) {
+        if (searchBy.equals("Maintenance ID")){
 
-            ArrayList<Maintenance> result = new ArrayList<>();
+            ArrayList<Maintenance> result= new ArrayList<>();
 
             Maintenance maintenance = MaintenanceHelper.searchMaintenanceById(keyword);
 
-            if (maintenance != null) {
+            if (maintenance != null){
                 result.add(maintenance);
             }
 
             showMaintenance(result);
 
-        } else if (searchBy.equals("Aircraft ID")) {
+        } else if (searchBy.equals("Aircraft ID")){
 
             showMaintenance(MaintenanceHelper.searchMaintenanceByAircraftId(keyword));
 
-        } else if (searchBy.equals("Maintenance Date")) {
+        } else if (searchBy.equals("Maintenance Date")){
 
             showMaintenance(MaintenanceHelper.searchMaintenanceByDate(keyword));
 
-        } else if (searchBy.equals("Aircraft Status")) {
+        } else if (searchBy.equals("Aircraft Status")){
 
             try {
 
@@ -341,7 +348,7 @@ public class FrmMaintenanceTable extends javax.swing.JFrame {
 
                 showMaintenance(MaintenanceHelper.searchMaintenanceByAircraftStatus(status));
 
-            } catch (IllegalArgumentException e) {
+            } catch (IllegalArgumentException e){
 
                 JOptionPane.showMessageDialog(this,"Enter FUNCTIONAL, NON_FUNCTIONAL, or IN_MAINTENANCE.");
             }
@@ -355,9 +362,10 @@ public class FrmMaintenanceTable extends javax.swing.JFrame {
 
     private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
         // TODO add your handling code here:
-        if (txtMaintenanceId.getText().trim().isEmpty()|| txtAircraftId.getText().trim().isEmpty()|| txtMaintenanceDate.getText().trim().isEmpty()|| txtDescription.getText().trim().isEmpty()) {
+        if(txtMaintenanceId.getText().trim().isEmpty()|| txtAircraftId.getText().trim().isEmpty()|| txtMaintenanceDate.getText().trim().isEmpty()|| txtDescription.getText().trim().isEmpty()){
 
         JOptionPane.showMessageDialog(this, "Please fill in all fields.");
+        
         return;
         }
 
@@ -366,14 +374,14 @@ public class FrmMaintenanceTable extends javax.swing.JFrame {
         String maintenanceDate = txtMaintenanceDate.getText().trim();
         String description = txtDescription.getText().trim();
 
-        if (AircraftHelper.searchAircraftById(aircraftId) == null) {
+        if (AircraftHelper.searchAircraftById(aircraftId) == null){
             JOptionPane.showMessageDialog(this, "Aircraft ID does not exist.");
             return;
         }
 
         Maintenance maintenance = new Maintenance(maintenanceId,aircraftId,maintenanceDate,description);
 
-        if (MaintenanceHelper.addMaintenance(maintenance)) {
+        if(MaintenanceHelper.addMaintenance(maintenance)){
 
             FileManager.writeMaintenanceFile(MaintenanceHelper.getAllMaintenance());
             FileManager.writeAircraftFile(AircraftHelper.getAllAircraft());
@@ -383,31 +391,34 @@ public class FrmMaintenanceTable extends javax.swing.JFrame {
 
             JOptionPane.showMessageDialog(this, "Maintenance record added successfully.");
 
-        } else {
+        }else{
             JOptionPane.showMessageDialog(this, "Maintenance ID already exists.");
         }
     }//GEN-LAST:event_btnAddActionPerformed
 
     private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
         // TODO add your handling code here:
+        
         int row = tblMaintenance.getSelectedRow();
 
-        if (row == -1) {
+        if(row == -1){
             JOptionPane.showMessageDialog(this, "Please select a maintenance record.");
+            
             return;
         }
 
-        if (txtMaintenanceId.getText().trim().isEmpty()|| txtAircraftId.getText().trim().isEmpty()|| txtMaintenanceDate.getText().trim().isEmpty()|| txtDescription.getText().trim().isEmpty()) {
+        if(txtMaintenanceId.getText().trim().isEmpty()|| txtAircraftId.getText().trim().isEmpty()|| txtMaintenanceDate.getText().trim().isEmpty()|| txtDescription.getText().trim().isEmpty()){
 
             JOptionPane.showMessageDialog(this, "Please fill in all fields.");
+            
             return;
         }
 
         String originalMaintenanceId = tblMaintenance.getValueAt(row, 0).toString();
         String enteredMaintenanceId = txtMaintenanceId.getText().trim();
 
-        if (!originalMaintenanceId.equalsIgnoreCase(enteredMaintenanceId)) {
-            JOptionPane.showMessageDialog(this, "Maintenance ID cannot be changed.");
+        if(!originalMaintenanceId.equalsIgnoreCase(enteredMaintenanceId)){
+            JOptionPane.showMessageDialog(this, "Maintenance ID cannot be changed");
             
             return;
         }
@@ -416,14 +427,15 @@ public class FrmMaintenanceTable extends javax.swing.JFrame {
         String maintenanceDate = txtMaintenanceDate.getText().trim();
         String description = txtDescription.getText().trim();
 
-        if (AircraftHelper.searchAircraftById(aircraftId) == null) {
+        if(AircraftHelper.searchAircraftById(aircraftId) == null){
             JOptionPane.showMessageDialog(this, "Aircraft ID does not exist.");
+            
             return;
         }
 
         boolean updated = MaintenanceHelper.updateMaintenance(originalMaintenanceId,aircraftId,maintenanceDate,description);
 
-        if (updated) {
+        if(updated){
 
             FileManager.writeMaintenanceFile(MaintenanceHelper.getAllMaintenance());
             showMaintenance(MaintenanceHelper.getAllMaintenance());
@@ -431,16 +443,19 @@ public class FrmMaintenanceTable extends javax.swing.JFrame {
 
             JOptionPane.showMessageDialog(this, "Maintenance record updated successfully.");
 
-        } else {
+        }
+        else
+        {
             JOptionPane.showMessageDialog(this, "Maintenance record was not found.");
         }
+        
     }//GEN-LAST:event_btnUpdateActionPerformed
 
     private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
         // TODO add your handling code here:
         int row = tblMaintenance.getSelectedRow();
 
-        if (row == -1) {
+        if (row == -1){
             JOptionPane.showMessageDialog(this, "Please select a maintenance record.");
             return;
         }
@@ -450,11 +465,11 @@ public class FrmMaintenanceTable extends javax.swing.JFrame {
         int choice = JOptionPane.showConfirmDialog(this,"Are you sure you want to delete this maintenance record?","Delete Maintenance",JOptionPane.YES_NO_OPTION
         );
 
-        if (choice == JOptionPane.YES_OPTION) {
+        if (choice == JOptionPane.YES_OPTION){
 
             boolean deleted = MaintenanceHelper.deleteMaintenance(maintenanceId);
 
-            if (deleted) {
+            if(deleted) {
                 FileManager.writeMaintenanceFile(MaintenanceHelper.getAllMaintenance());
                 showMaintenance(MaintenanceHelper.getAllMaintenance());
                 clearFields();
@@ -464,6 +479,7 @@ public class FrmMaintenanceTable extends javax.swing.JFrame {
                 JOptionPane.showMessageDialog(this, "Maintenance record was not found.");
             }
         }
+        
     }//GEN-LAST:event_btnDeleteActionPerformed
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
@@ -479,6 +495,7 @@ public class FrmMaintenanceTable extends javax.swing.JFrame {
 
         if (row == -1) {
             JOptionPane.showMessageDialog(this, "Please select a maintenance record.");
+            
             return;
         }
 
@@ -486,14 +503,14 @@ public class FrmMaintenanceTable extends javax.swing.JFrame {
 
         boolean updated = AircraftHelper.updateAircraftStatus(aircraftId,AircraftStatus.FUNCTIONAL);
 
-        if (updated) {
+        if (updated){
 
             FileManager.writeAircraftFile(AircraftHelper.getAllAircraft());
             showMaintenance(MaintenanceHelper.getAllMaintenance());
 
             JOptionPane.showMessageDialog(this, "Aircraft marked as functional.");
 
-        } else {
+        }else{
             JOptionPane.showMessageDialog(this, "Aircraft was not found.");
         }
     }//GEN-LAST:event_btnMarkFunctionalActionPerformed

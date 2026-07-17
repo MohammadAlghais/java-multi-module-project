@@ -14,7 +14,7 @@ import javax.swing.table.DefaultTableModel;
  */
 public class FrmAirCraftTable extends javax.swing.JFrame {
     
-    private void showAircraft(ArrayList<Aircraft> aircraftList) {
+    private void showAircraft(ArrayList<Aircraft> aircraftList){
 
     String[] columns = {"Aircraft ID","Model","Manufacturer","Capacity","Status","Flying Hours"};
 
@@ -32,10 +32,10 @@ public class FrmAirCraftTable extends javax.swing.JFrame {
 
         data[i][4] = aircraftList.get(i).getStatus();
 
-        data[i][5] =aircraftList.get(i).getTotalFlyingHours();
+        data[i][5] = aircraftList.get(i).getTotalFlyingHours();
     }
 
-    DefaultTableModel model= new DefaultTableModel(data, columns) {
+    DefaultTableModel model = new DefaultTableModel(data, columns) {
 
         @Override
         public boolean isCellEditable(int row, int column) {
@@ -189,12 +189,13 @@ public class FrmAirCraftTable extends javax.swing.JFrame {
         // TODO add your handling code here:
         int row = tblAircraft.getSelectedRow();
 
-        if (row == -1) {
+        if(row == -1){
             JOptionPane.showMessageDialog(this, "Please select an aircraft.");
+            
             return;
         }
 
-        if (tblAircraft.isEditing()) {
+        if(tblAircraft.isEditing()){
             tblAircraft.getCellEditor().stopCellEditing();
         }
 
@@ -206,42 +207,46 @@ public class FrmAirCraftTable extends javax.swing.JFrame {
             AircraftStatus status = AircraftStatus.valueOf(tblAircraft.getValueAt(row, 4).toString());
             double flyingHours = Double.parseDouble(tblAircraft.getValueAt(row, 5).toString());
 
-            if (aircraftModel.isEmpty() || manufacturer.isEmpty()) {
+            if(aircraftModel.isEmpty() || manufacturer.isEmpty()){
                 JOptionPane.showMessageDialog(this, "Model and Manufacturer cannot be empty.");
+               
                 return;
             }
 
-            if (capacity <= 0) {
+            if(capacity <= 0){
                 JOptionPane.showMessageDialog(this, "Capacity must be greater than zero.");
+                
                 return;
             }
 
-            if (flyingHours < 0) {
+            if(flyingHours < 0){
                 JOptionPane.showMessageDialog(this, "Flying Hours cannot be negative.");
+               
                 return;
             }
 
             boolean updated = AircraftHelper.updateAircraft(aircraftId,aircraftModel,manufacturer,capacity,status,flyingHours);
 
-            if (updated) {
+            if (updated){
                 FileManager.writeAircraftFile(AircraftHelper.getAllAircraft());
                 showAircraft(AircraftHelper.getAllAircraft());
                 JOptionPane.showMessageDialog(this, "Aircraft updated successfully.");
-            } else {
+            }else{
                 JOptionPane.showMessageDialog(this, "Aircraft not found.");
             }
 
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this, "Capacity and Flying Hours must be numbers.");
-        } catch (IllegalArgumentException e) {
-            JOptionPane.showMessageDialog(this, "Status must be FUNCTIONAL, NON_FUNCTIONAL, or IN_MAINTENANCE.");
-}
+            } catch (NumberFormatException e) 
+            {
+                JOptionPane.showMessageDialog(this, "Capacity and Flying Hours must be numbers.");
+            } catch (IllegalArgumentException e) 
+            {
+                JOptionPane.showMessageDialog(this, "Status must be FUNCTIONAL, NON_FUNCTIONAL, or IN_MAINTENANCE.");
+            }
     }//GEN-LAST:event_btnUpdateActionPerformed
 
     private void btnBackActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBackActionPerformed
         // TODO add your handling code here:
         FrmMain frm = new FrmMain();
-
         frm.setVisible(true);
 
         this.dispose();
@@ -251,64 +256,64 @@ public class FrmAirCraftTable extends javax.swing.JFrame {
         // TODO add your handling code here:
         String searchBy = cmbSearchBy.getSelectedItem().toString();
 
-    String keyword =txtKeyword.getText().trim();
+        String keyword = txtKeyword.getText().trim();
 
-    if (searchBy.equals("All")) {
+        if(searchBy.equals("All")){
 
-        showAircraft(AircraftHelper.getAllAircraft());
+            showAircraft(AircraftHelper.getAllAircraft());
 
-        txtKeyword.setText("");
+            txtKeyword.setText("");
 
-        return;
-    }
-
-    if (keyword.isEmpty()) {
-
-        JOptionPane.showMessageDialog(this,"Please enter a search value.");
-
-        return;
-    }
-
-    if (searchBy.equals("ID")) {
-
-        ArrayList<Aircraft> result = new ArrayList<>();
-
-        Aircraft aircraft = AircraftHelper.searchAircraftById(keyword);
-
-        if (aircraft != null) {
-            result.add(aircraft);
+            return;
         }
 
-        showAircraft(result);
+        if(keyword.isEmpty()){
 
-    } else if (searchBy.equals("Model")) {
+            JOptionPane.showMessageDialog(this,"Please enter a search value.");
 
-        showAircraft(AircraftHelper.searchAircraftByModel(keyword));
-
-    } else if (searchBy.equals("Manufacturer")) {
-
-        showAircraft(AircraftHelper.searchAircraftByManufacturer(keyword));
-
-    } else if (searchBy.equals("Status")) {
-
-        try {
-
-            String statusText =keyword.toUpperCase().replace("-", "_").replace(" ", "_");
-
-            AircraftStatus status =AircraftStatus.valueOf(statusText);
-
-            showAircraft(AircraftHelper.searchAircraftByStatus(status));
-
-        } catch (IllegalArgumentException e) {
-
-            JOptionPane.showMessageDialog(this,"Enter FUNCTIONAL, NON_FUNCTIONAL,or IN_MAINTENANCE.");
+            return;
         }
-    }
+
+        if(searchBy.equals("ID")){
+
+            ArrayList<Aircraft> result = new ArrayList<>();
+
+            Aircraft aircraft = AircraftHelper.searchAircraftById(keyword);
+
+            if (aircraft != null) {
+                result.add(aircraft);
+            }
+
+            showAircraft(result);
+
+        }else if (searchBy.equals("Model")){
+
+            showAircraft(AircraftHelper.searchAircraftByModel(keyword));
+
+        }else if (searchBy.equals("Manufacturer")){
+
+            showAircraft(AircraftHelper.searchAircraftByManufacturer(keyword));
+
+        } else if (searchBy.equals("Status")){
+
+            try {
+
+                String statusText =keyword.toUpperCase().replace("-", "_").replace(" ", "_");
+
+                AircraftStatus status =AircraftStatus.valueOf(statusText);
+
+                showAircraft(AircraftHelper.searchAircraftByStatus(status));
+
+                } catch (IllegalArgumentException e) {
+
+                    JOptionPane.showMessageDialog(this,"Enter FUNCTIONAL, NON_FUNCTIONAL,or IN_MAINTENANCE.");
+                }
+        }
     }//GEN-LAST:event_btnSearchActionPerformed
 
     private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
         // TODO add your handling code here:
-            int row = tblAircraft.getSelectedRow();
+        int row = tblAircraft.getSelectedRow();
 
        if (row == -1) {
 
@@ -317,7 +322,7 @@ public class FrmAirCraftTable extends javax.swing.JFrame {
            return;
        }
 
-       String aircraftId =tblAircraft.getValueAt(row, 0).toString();
+       String aircraftId = tblAircraft.getValueAt(row, 0).toString();
 
        int choice =JOptionPane.showConfirmDialog(this,"Delete this aircraft?","Delete",JOptionPane.YES_NO_OPTION);
 

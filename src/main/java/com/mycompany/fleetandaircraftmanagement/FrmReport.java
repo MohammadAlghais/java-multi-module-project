@@ -12,6 +12,7 @@ import javax.swing.JOptionPane;
  */
 public class FrmReport extends javax.swing.JFrame {
     
+    
     private void loadReport() {
 
     txtTotalAircraft.setText(String.valueOf(AircraftHelper.getTotalAircraft()));

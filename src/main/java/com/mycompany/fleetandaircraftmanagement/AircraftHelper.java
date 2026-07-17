@@ -16,7 +16,7 @@ public class AircraftHelper {
 
     public static boolean addAircraft(Aircraft aircraft){
 
-        if (searchAircraftById(aircraft.getAircraftId()) != null) {
+        if (searchAircraftById(aircraft.getAircraftId()) !=null) {
             return false;
         }
 
@@ -29,7 +29,7 @@ public class AircraftHelper {
 
         for (Aircraft aircraft : aircraftList){
 
-            if (aircraft.getAircraftId().equalsIgnoreCase(aircraftId)) {
+            if (aircraft.getAircraftId().equalsIgnoreCase(aircraftId)){
 
                 return aircraft;
             }
@@ -39,11 +39,11 @@ public class AircraftHelper {
 
     public static ArrayList<Aircraft> searchAircraftByModel(String model) {
 
-        ArrayList<Aircraft> result =new ArrayList<>();
+        ArrayList<Aircraft> result = new ArrayList<>();
 
-        for (Aircraft aircraft : aircraftList) {
+        for (Aircraft aircraft : aircraftList){
 
-            if (aircraft.getAircraftModel().equalsIgnoreCase(model)) {
+            if (aircraft.getAircraftModel().equalsIgnoreCase(model)){
 
                 result.add(aircraft);
             }
@@ -51,13 +51,14 @@ public class AircraftHelper {
         return result;
     }
 
-    public static ArrayList<Aircraft> searchAircraftByManufacturer(String manufacturer){
+    
+    public static ArrayList<Aircraft> searchAircraftByManufacturer(String manufacturer) {
 
-        ArrayList<Aircraft> result= new ArrayList<>();
+        ArrayList<Aircraft> result = new ArrayList<>();
 
-        for (Aircraft aircraft : aircraftList) {
+        for(Aircraft aircraft : aircraftList) {
 
-            if (aircraft.getManufacturer().equalsIgnoreCase(manufacturer)) {
+            if(aircraft.getManufacturer().equalsIgnoreCase(manufacturer)) {
 
                 result.add(aircraft);
             }
@@ -66,13 +67,14 @@ public class AircraftHelper {
         return result;
     }
 
+    
     public static ArrayList<Aircraft> searchAircraftByStatus(AircraftStatus status) {
 
         ArrayList<Aircraft> result = new ArrayList<>();
 
-        for (Aircraft aircraft:aircraftList) {
+        for(Aircraft aircraft:aircraftList){
 
-            if (aircraft.getStatus() == status) {
+            if(aircraft.getStatus()==status){
 
                 result.add(aircraft);
             }
@@ -81,11 +83,14 @@ public class AircraftHelper {
         return result;
     }
 
-    public static boolean updateAircraft(String aircraftId,String aircraftModel,String manufacturer,int capacity,AircraftStatus status,double totalFlyingHours) {
+    
+    
+    public static boolean updateAircraft(String aircraftId,String aircraftModel,String manufacturer,int capacity,AircraftStatus status,double totalFlyingHours){
 
         Aircraft aircraft = searchAircraftById(aircraftId);
 
-        if (aircraft == null) {
+        if(aircraft==null)
+        {
             return false;
         }
 
@@ -101,9 +106,10 @@ public class AircraftHelper {
 
     public static boolean updateAircraftStatus(String aircraftId,AircraftStatus status){
 
-        Aircraft aircraft = searchAircraftById(aircraftId);
+        Aircraft aircraft=searchAircraftById(aircraftId);
 
-        if (aircraft == null) {
+        if(aircraft== null) 
+        {
             
             return false;
         }
@@ -115,9 +121,10 @@ public class AircraftHelper {
 
     public static boolean deleteAircraft(String aircraftId){
 
-        Aircraft aircraft =searchAircraftById(aircraftId);
+        Aircraft aircraft = searchAircraftById(aircraftId);
 
-        if (aircraft == null) {
+        if (aircraft == null) 
+        {
             return false;
         }
 
@@ -128,25 +135,26 @@ public class AircraftHelper {
 
     
     
-    public static ArrayList<Aircraft> getAllAircraft() {
+    public static ArrayList<Aircraft> getAllAircraft(){
 
         return aircraftList;
     }
 
-    public static int getTotalAircraft() {
+    public static int getTotalAircraft(){
 
         return aircraftList.size();
     }
 
-    public static int getAircraftCountByStatus(
-            AircraftStatus status) {
+    public static int getAircraftCountByStatus(AircraftStatus status) {
 
-        int count = 0;
+        int count=0;
 
-        for (Aircraft aircraft : aircraftList) {
+        for(Aircraft aircraft : aircraftList) {
 
-            if (aircraft.getStatus() == status) {
+            if(aircraft.getStatus() == status) {
+                
                 count++;
+                
             }
         }
 

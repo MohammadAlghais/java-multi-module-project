@@ -16,15 +16,16 @@ public class MaintenanceHelper {
     public static ArrayList<Maintenance> maintenanceList = new ArrayList<>();
 
     
-    public static boolean addMaintenance(Maintenance maintenance) {
+    public static boolean addMaintenance(Maintenance maintenance){
 
         
-        if (searchMaintenanceById(maintenance.getMaintenanceId()) != null){
+        if(searchMaintenanceById(maintenance.getMaintenanceId()) != null){
+            
             return false;
         }
 
         
-        if (AircraftHelper.searchAircraftById(maintenance.getAircraftId()) == null){
+        if(AircraftHelper.searchAircraftById(maintenance.getAircraftId()) == null){
 
             return false;
         }
@@ -38,11 +39,11 @@ public class MaintenanceHelper {
 
     
     
-    public static Maintenance searchMaintenanceById(String maintenanceId) {
+    public static Maintenance searchMaintenanceById(String maintenanceId){
 
-        for (Maintenance maintenance:maintenanceList) {
+        for(Maintenance maintenance:maintenanceList){
 
-            if (maintenance.getMaintenanceId().equalsIgnoreCase(maintenanceId)) {
+            if(maintenance.getMaintenanceId().equalsIgnoreCase(maintenanceId)){
 
                 return maintenance;
             }
@@ -58,9 +59,9 @@ public class MaintenanceHelper {
 
         ArrayList<Maintenance> result =new ArrayList<>();
 
-        for (Maintenance maintenance: maintenanceList) {
+        for(Maintenance maintenance: maintenanceList){
 
-            if (maintenance.getAircraftId().equalsIgnoreCase(aircraftId)) {
+            if(maintenance.getAircraftId().equalsIgnoreCase(aircraftId)){
 
                 result.add(maintenance);
             }
@@ -75,9 +76,9 @@ public class MaintenanceHelper {
 
         ArrayList<Maintenance> result = new ArrayList<>();
 
-        for (Maintenance maintenance : maintenanceList) {
+        for(Maintenance maintenance : maintenanceList){
 
-            if (maintenance.getMaintenanceDate().equalsIgnoreCase(maintenanceDate)) {
+            if(maintenance.getMaintenanceDate().equalsIgnoreCase(maintenanceDate)){
 
                 result.add(maintenance);
             }
@@ -94,11 +95,11 @@ public class MaintenanceHelper {
         ArrayList<Maintenance> result = new ArrayList<>();
 
         
-        for (Maintenance maintenance : maintenanceList) {
+        for(Maintenance maintenance : maintenanceList){
 
             Aircraft aircraft = AircraftHelper.searchAircraftById(maintenance.getAircraftId());
 
-            if (aircraft != null&& aircraft.getStatus() == status) {
+            if(aircraft != null&& aircraft.getStatus()== status){
 
                 result.add(maintenance);
             }
@@ -117,12 +118,12 @@ public class MaintenanceHelper {
 
         Maintenance maintenance =searchMaintenanceById(maintenanceId);
 
-        if (maintenance == null) {
+        if(maintenance== null){
             return false;
         }
 
         
-        if (AircraftHelper.searchAircraftById(aircraftId) == null) {
+        if(AircraftHelper.searchAircraftById(aircraftId)== null){
             return false;
         }
 
@@ -141,7 +142,7 @@ public class MaintenanceHelper {
 
         Maintenance maintenance = searchMaintenanceById(maintenanceId);
 
-        if (maintenance == null) {
+        if(maintenance == null){
             return false;
         }
 

@@ -98,15 +98,16 @@ public class FrmMain extends javax.swing.JFrame {
 
     private void btnAircraftTableActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAircraftTableActionPerformed
         // TODO add your handling code here:
+        
         FrmAirCraftTable frm = new FrmAirCraftTable();
-
         frm.setVisible(true);
-
         this.dispose();
+        
     }//GEN-LAST:event_btnAircraftTableActionPerformed
 
     private void btnMaintenanceActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMaintenanceActionPerformed
         // TODO add your handling code here:
+        
         FrmMaintenanceTable frm = new FrmMaintenanceTable();
         frm.setVisible(true);
         this.dispose();
@@ -120,6 +121,7 @@ public class FrmMain extends javax.swing.JFrame {
 
     private void btnAddAircraftActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddAircraftActionPerformed
         // TODO add your handling code here:
+        
         FrmAddAircraft frm = new FrmAddAircraft();
         frm.setVisible(true);
         this.dispose();
@@ -128,11 +130,11 @@ public class FrmMain extends javax.swing.JFrame {
 
     private void btnReportActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnReportActionPerformed
         // TODO add your handling code here:
+        
         FrmReport frm = new FrmReport();
-
         frm.setVisible(true);
-
         this.dispose();
+        
     }//GEN-LAST:event_btnReportActionPerformed
 
     /**

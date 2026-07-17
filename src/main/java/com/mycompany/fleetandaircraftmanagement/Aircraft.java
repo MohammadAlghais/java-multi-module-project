@@ -31,11 +31,11 @@ public class Aircraft implements Serializable{
 
     
     
-    public String getAircraftId(){
+    public String getAircraftId() {
         return aircraftId;
     }
 
-    public void setAircraftId(String aircraftId){
+    public void setAircraftId(String aircraftId) {
         this.aircraftId = aircraftId;
     }
 
@@ -80,7 +80,7 @@ public class Aircraft implements Serializable{
     }
 
     @Override
-    public String toString() {
+    public String toString(){
 
         return aircraftId + " " + aircraftModel + " " + manufacturer + " " + capacity + " " + status + " " + totalFlyingHours;
 

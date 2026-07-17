@@ -18,7 +18,9 @@ public class FrmAddAircraft extends javax.swing.JFrame {
      * Creates new form FrmAddAircraft
      */
     public FrmAddAircraft() {
+        
         initComponents();
+        
     }
 
     /**
@@ -181,26 +183,26 @@ public class FrmAddAircraft extends javax.swing.JFrame {
         String aircraftModel = txtAircraftModel.getText().trim();
         String manufacturer = txtManufacturer.getText().trim();
 
-        int capacity = Integer.parseInt(txtCapacity.getText().trim());
+        int capacity = Integer.parseInt(txtCapacity.getText().trim()) ;
         double flyingHours = Double.parseDouble(txtFlyingHours.getText().trim());
 
         AircraftStatus status = AircraftStatus.valueOf(cmbStatus.getSelectedItem().toString());
 
-        if (capacity <= 0) {
+        if (capacity<=0) {
             JOptionPane.showMessageDialog(this, "Capacity must be greater than zero.");
             return;
         }
 
-        if (flyingHours < 0) {
+        if (flyingHours<0) {
             JOptionPane.showMessageDialog(this, "Flying Hours cannot be negative.");
             return;
         }
 
         Aircraft aircraft = new Aircraft(aircraftId, aircraftModel, manufacturer, capacity, status, flyingHours);
 
-        boolean added = AircraftHelper.addAircraft(aircraft);
+        boolean added =AircraftHelper.addAircraft(aircraft);
 
-        if (added) {
+        if (added){
 
             FileManager.writeAircraftFile(AircraftHelper.getAllAircraft());
 
@@ -213,7 +215,7 @@ public class FrmAddAircraft extends javax.swing.JFrame {
             txtFlyingHours.setText("");
             cmbStatus.setSelectedIndex(0);
 
-        } else {
+        }else {
 
             JOptionPane.showMessageDialog(this, "Aircraft ID already exists.");
 
@@ -245,6 +247,7 @@ public class FrmAddAircraft extends javax.swing.JFrame {
         // TODO add your handling code here:
         FrmMain frm = new FrmMain();
         frm.setVisible(true);
+        
         this.dispose();
     }//GEN-LAST:event_btnBackActionPerformed
 
