@@ -12,7 +12,9 @@ public class FleetAndAircraftManagement {
 
     public static void main(String[] args) {
         
-    FrmMain f = new FrmMain();
+    
+        
+    FrmLogin f = new FrmLogin();
     f.setVisible(true);
          
     }
