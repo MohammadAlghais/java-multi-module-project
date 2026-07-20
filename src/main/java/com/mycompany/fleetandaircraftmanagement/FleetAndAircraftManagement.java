@@ -12,9 +12,8 @@ public class FleetAndAircraftManagement {
 
     public static void main(String[] args) {
         
-         java.awt.EventQueue.invokeLater(() -> {
-        new FrmMain().setVisible(true);
-    });
+    FrmMain f = new FrmMain();
+    f.setVisible(true);
          
     }
 }
