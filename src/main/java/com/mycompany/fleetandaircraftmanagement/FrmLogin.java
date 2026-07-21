@@ -118,26 +118,33 @@ public class FrmLogin extends javax.swing.JFrame {
 
     private void btnLogin1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLogin1ActionPerformed
         // TODO add your handling code here:
-        String username = txtUsername.getText();
-        String password = new String(txtPassword.getPassword());
+        String enteredUsername = txtUsername.getText().trim();
+        String enteredPassword =new String(txtPassword.getPassword());
 
-        Users U1 = new Users("Admin", "1234");
+        if (enteredUsername.isEmpty() || enteredPassword.isEmpty()){
 
-        if (username.equals("") || password.equals("")) {
-            
-            JOptionPane.showMessageDialog(this, "Please enter username and password.");
-            
-        } else if (U1.checkLogin(username, password)) {
-            
-            JOptionPane.showMessageDialog(this, "Login Successful.");
+            JOptionPane.showMessageDialog(this,  "Please enter username and password.");
+
+            return;
+        }
+
+        Users employee = new Users("employee", "1234");
+
+        if (employee.checkLogin(enteredUsername, enteredPassword)){
+
+            JOptionPane.showMessageDialog(this,"Login Successful.");
+
             FrmMain frm = new FrmMain();
             frm.setVisible(true);
-            dispose();
-            
-        } else {
-            
-            JOptionPane.showMessageDialog(this, "Invalid username or password.");
+
+            this.dispose();
+
+        }else{
+
+            JOptionPane.showMessageDialog(this,"Invalid username or password.","Login Failed",JOptionPane.ERROR_MESSAGE);
+
             txtPassword.setText("");
+            txtPassword.requestFocus();
         }
     }//GEN-LAST:event_btnLogin1ActionPerformed
 

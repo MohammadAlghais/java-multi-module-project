@@ -9,17 +9,14 @@ package com.mycompany.fleetandaircraftmanagement;
  * @author Hamod
  */
 public class Users {
-    
+
     private String username;
     private String password;
 
-    public Users(String username, String password) {
-        this.username = username;
-        this.password = password;
-    }
-    public boolean checkLogin(String enteredUsername, String enteredPassword) {
+    public Users (String username, String password) {
 
-        return username.equalsIgnoreCase(enteredUsername.trim())&& password.equals(enteredPassword);
+        this.username = username;
+        this.password = PasswordHelper.hashPassword(password);
     }
 
     public String getUsername() {
@@ -37,7 +34,13 @@ public class Users {
     public void setPassword(String password) {
         this.password = password;
     }
+
     
-    
-    
+
+    public boolean checkLogin(String enteredUsername, String enteredPassword){
+
+        String enteredPasswordHash =PasswordHelper.hashPassword(enteredPassword);
+
+        return username.equalsIgnoreCase(enteredUsername.trim())&& password.equals(enteredPasswordHash);
+    }
 }
