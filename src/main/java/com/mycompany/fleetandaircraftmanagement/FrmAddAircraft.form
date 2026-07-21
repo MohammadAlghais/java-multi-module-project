@@ -168,10 +168,13 @@
           <StringArray count="3">
             <StringItem index="0" value="FUNCTIONAL"/>
             <StringItem index="1" value="NON_FUNCTIONAL"/>
-            <StringItem index="2" value="IN_MAINTENANCE"/>
+            <StringItem index="2" value=" "/>
           </StringArray>
         </Property>
       </Properties>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbStatusActionPerformed"/>
+      </Events>
       <AuxValues>
         <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
       </AuxValues>

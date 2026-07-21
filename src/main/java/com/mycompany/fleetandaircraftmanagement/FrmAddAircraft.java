@@ -73,7 +73,8 @@ public class FrmAddAircraft extends javax.swing.JFrame {
 
         txtAircraftId.addActionListener(this::txtAircraftIdActionPerformed);
 
-        cmbStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "FUNCTIONAL", "NON_FUNCTIONAL", "IN_MAINTENANCE" }));
+        cmbStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "FUNCTIONAL", "NON_FUNCTIONAL", " " }));
+        cmbStatus.addActionListener(this::cmbStatusActionPerformed);
 
         Clear.setText("Clear");
         Clear.addActionListener(this::ClearActionPerformed);
@@ -250,6 +251,10 @@ public class FrmAddAircraft extends javax.swing.JFrame {
         
         this.dispose();
     }//GEN-LAST:event_btnBackActionPerformed
+
+    private void cmbStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbStatusActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_cmbStatusActionPerformed
 
     /**
      * @param args the command line arguments
