@@ -3,7 +3,11 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package com.mycompany.flightmanagementsystemproject;
+import com.mycompany.fleetandaircraftmanagement.Aircraft;
+import com.mycompany.fleetandaircraftmanagement.AircraftHelper;
+import com.mycompany.fleetandaircraftmanagement.FileManager;
 import javax.swing.JOptionPane;
+
 /**
  *
  * @author user
@@ -105,29 +109,88 @@ public class UpdateStatusForm extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnUpdateActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnUpdateActionPerformed
-        // TODO add your handling code here:
+        // TODO add your handling code here: 
+        
         String flightId = txtFlightId.getText();
 
-    if (flightId.isEmpty()){
-    JOptionPane.showMessageDialog(this,"Enter Flight ID.");
-}
-    else{
-    Flight flight =
-            FlightForm.manager.searchFlightById(flightId);
-    if (flight == null){
-        JOptionPane.showMessageDialog(this, "Flight not found.");
+    if (flightId.isEmpty())
+    {
+        JOptionPane.showMessageDialog(this,
+                "Enter Flight ID.");
     }
-    else{
-        FlightStatus newStatus = FlightStatus.valueOf(cmbStatus.getSelectedItem().toString());
-        flight.setFlightStatus(newStatus);
+    else
+    {
+        Flight flight =
+                FlightForm.manager.searchFlightById(flightId);
 
-        FlightForm.fileHandler.saveFlights(FlightForm.manager.getFlights());
-        JOptionPane.showMessageDialog(this, "Status updated successfully.");
+        if (flight == null)
+        {
+            JOptionPane.showMessageDialog(this,
+                    "Flight not found.");
+        }
+        else
+        {
+            FlightStatus oldStatus =
+                    flight.getFlightStatus();
 
-        txtFlightId.setText("");
-        cmbStatus.setSelectedIndex(0);
+            FlightStatus newStatus =
+                    FlightStatus.valueOf(
+                            cmbStatus.getSelectedItem().toString()
+                    );
+
+            flight.setFlightStatus(newStatus);
+
+            if (newStatus == FlightStatus.COMPLETED
+                    && oldStatus != FlightStatus.COMPLETED)
+            {
+                AircraftHelper.aircraftList =
+                        FileManager.readAircraftFile();
+
+                Aircraft aircraft =
+                        AircraftHelper.searchAircraftById(
+                                flight.getAircraftId()
+                        );
+
+                if (aircraft == null)
+                {
+                    JOptionPane.showMessageDialog(this,
+                            "Assigned aircraft was not found.");
+
+                    return;
+                }
+                else
+                {
+                    double oldFlyingHours =
+                            aircraft.getTotalFlyingHours();
+
+                    double flightDuration =
+                            flight.getFlightDuration();
+
+                    double newFlyingHours =
+                            oldFlyingHours + flightDuration;
+
+                    aircraft.setTotalFlyingHours(
+                            newFlyingHours
+                    );
+
+                    FileManager.writeAircraftFile(
+                            AircraftHelper.getAllAircraft()
+                    );
+                }
+            }
+
+            FlightForm.fileHandler.saveFlights(
+                    FlightForm.manager.getFlights()
+            );
+
+            JOptionPane.showMessageDialog(this,
+                    "Status updated successfully.");
+
+            txtFlightId.setText("");
+            cmbStatus.setSelectedIndex(0);
+        }
     }
-}
+        
         
     }//GEN-LAST:event_btnUpdateActionPerformed
 

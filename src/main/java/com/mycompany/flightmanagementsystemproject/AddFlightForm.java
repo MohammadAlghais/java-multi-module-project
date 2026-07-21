@@ -4,6 +4,10 @@
  */
 package com.mycompany.flightmanagementsystemproject;
 import javax.swing.JOptionPane;
+import com.mycompany.fleetandaircraftmanagement.Aircraft;
+import com.mycompany.fleetandaircraftmanagement.AircraftHelper;
+import com.mycompany.fleetandaircraftmanagement.AircraftStatus;
+import com.mycompany.fleetandaircraftmanagement.FileManager;
 /**
  *
  * @author user
@@ -17,7 +21,24 @@ public class AddFlightForm extends javax.swing.JFrame {
      */
     public AddFlightForm() {
         initComponents();
+         loadAircrafts();
     }
+    public void loadAircrafts()
+{
+    AircraftHelper.aircraftList = FileManager.readAircraftFile();
+
+    cmbAircrafts.removeAllItems();
+
+    for (Aircraft aircraft : AircraftHelper.aircraftList)
+    {
+        if (aircraft.getStatus() == AircraftStatus.FUNCTIONAL)
+        {
+            cmbAircrafts.addItem(
+                    aircraft.getAircraftId()
+            );
+        }
+    }
+}
     public double calculateDuration(String departureTime,String arrivalTime){
     String[] departureParts =
             departureTime.split(":");
@@ -176,7 +197,6 @@ public class AddFlightForm extends javax.swing.JFrame {
         txtarrivetime.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         cmbAircrafts.setFont(new java.awt.Font("Serif", 0, 18)); // NOI18N
-        cmbAircrafts.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "AC001", "AC002", "AC003" }));
         cmbAircrafts.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         cmbStatus.setFont(new java.awt.Font("Serif", 0, 18)); // NOI18N
@@ -381,8 +401,13 @@ public class AddFlightForm extends javax.swing.JFrame {
     String arrivalDate = txtarrivedate.getText();
     String arrivalTime = txtarrivetime.getText();
 
-    // TODO: Replace temporary aircraft IDs with functional aircraft
-    // loaded from Module 1 after merging through GitHub.
+    if (cmbAircrafts.getSelectedItem() == null)
+{
+    JOptionPane.showMessageDialog(this,
+            "No functional aircraft is available.");
+
+    return;
+}  
     String aircraftId = cmbAircrafts.getSelectedItem().toString();
 
     FlightStatus flightStatus =
